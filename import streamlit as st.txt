@@ -1,0 +1,31 @@
+import streamlit as st
+
+st.set_page_config(
+    page_title="My Sales Analytics App",
+    page_icon="logo.png",   # your logo file
+    layout="wide"
+)
+st.sidebar.image("logo.png", width=150)
+st.sidebar.title("Sales Dashboard")
+col1, col2 = st.columns([1,4])
+
+with col1:
+    st.image("logo.png", width=100)
+
+with col2:
+    st.title("Spotify User Analytics Dashboard")
+user_type = st.sidebar.selectbox("Select User Type", df["UserType"].unique())
+col1, col2, col3 = st.columns(3)
+col1.metric("Total Users", total_users)
+col2.metric("Avg Listening Time", avg_time)
+col3.metric("Conversion Rate", conversion)
+st.download_button(
+    "Download Data",
+    df.to_csv(index=False),
+    "spotify_data.csv",
+    "text/csv"
+)
+import plotly.express as px
+
+fig = px.bar(df, x="Country", y="ListeningHours")
+st.plotly_chart(fig, use_container_width=True)
